@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>숨은 스파이찾기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="entry" class="entry-screen">
+      <div class="hero-copy">
+        <p class="eyebrow">AI HOST PARTY GAME</p>
+        <h1>숨은 스파이찾기</h1>
+        <p class="tagline">우리 중 둘은 다른 걸 알고 있다</p>
+        <p class="subtitle">
+          모두가 쉬운 제시어를 받고 대화합니다. 시민은 같은 제시어, 스파이 2명은 다른 제시어를 받아요.
+          마지막에는 스파이를 찾고, 끝난 뒤에는 행동미션을 한 명씩 추리하며 공개합니다.
+        </p>
+        <div class="feature-list">
+          <div>🎤 AI 진행자 질문</div>
+          <div>스파이는 2명</div>
+          <div>🎭 전원 캐릭터 행동미션</div>
+        </div>
+      </div>
+
+      <form id="entryForm" class="card entry-card">
+        <h2>게임 입장</h2>
+        <label for="nameInput">닉네임</label>
+        <input id="nameInput" maxlength="18" placeholder="예: 니니" autocomplete="off" />
+
+        <div class="row">
+          <button type="button" id="createBtn">방 만들기</button>
+          <button type="button" id="joinBtn" class="secondary">방 코드로 입장</button>
+        </div>
+
+        <label for="codeInput">방 코드</label>
+        <input id="codeInput" maxlength="4" placeholder="예: A7KQ" autocomplete="off" />
+        <p class="hint">친구들은 링크 접속 후 방 코드만 입력하면 됩니다.</p>
+      </form>
+    </section>
+
+    <section id="room" class="room-screen hidden">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ROOM</p>
+          <h2>방 코드 <button id="copyCodeBtn" class="code-btn" title="방 코드 복사"></button></h2>
+        </div>
+        <div class="top-actions">
+          <button id="voiceBtn" class="secondary">🔊 AI 목소리 켜짐</button>
+          <div class="status-pill" id="phaseLabel">대기중</div>
+        </div>
+      </header>
+
+      <div class="grid">
+        <aside class="card setup-card">
+          <h3>방장 메뉴</h3>
+          <p id="hostHelp" class="hint">방장이 게임 시작, 라운드 진행, 투표 마감, 행동미션 공개를 진행합니다.</p>
+          <div class="host-actions">
+            <button id="startBtn">게임 시작</button>
+            <button id="nextRoundBtn" class="secondary">다음 질문</button>
+            <button id="startVoteBtn" class="secondary">최종 투표 시작</button>
+            <button id="finishVoteBtn" class="secondary">투표 마감</button>
+            <button id="startMissionBtn" class="secondary">행동미션 공개 시작</button>
+            <button id="resetBtn" class="danger">새 게임</button>
+          </div>
+        </aside>
+
+        <aside class="card my-card">
+          <h3>내 비밀 카드</h3>
+          <div id="myCard" class="secret-card empty">
+            게임이 시작되면 내 제시어와 행동미션이 표시됩니다.
+          </div>
+        </aside>
+
+        <section class="card narrator-card">
+          <p class="eyebrow">AI 진행자</p>
+          <h3 id="narratorTitle">친구들이 모이는 중입니다</h3>
+          <p id="narratorBody" class="hint">방 코드를 공유하고 최소 4명이 모이면 시작할 수 있어요.</p>
+          <div id="questionBox" class="question-box hidden"></div>
+          <ol id="ruleList" class="steps"></ol>
+        </section>
+
+        <section class="card players-card">
+          <h3>플레이어</h3>
+          <div id="players" class="players"></div>
+        </section>
+
+        <section class="card action-card">
+          <h3>지금 할 일</h3>
+          <p id="actionText" class="hint">현재 가능한 행동이 여기에 표시됩니다.</p>
+          <div id="actionButtons" class="action-buttons"></div>
+        </section>
+
+        <section class="card chat-card">
+          <h3>채팅</h3>
+          <div id="chat" class="chat"></div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" maxlength="300" placeholder="메시지 입력" autocomplete="off" />
+            <button>전송</button>
+          </form>
+        </section>
+
+        <section class="card log-card">
+          <h3>진행 로그</h3>
+          <div id="log" class="log"></div>
+        </section>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
