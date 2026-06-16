@@ -1,0 +1,13 @@
+{
+  "name": "hidden-spy-game",
+  "version": "1.0.0",
+  "description": "숨은 스파이찾기: 우리 중 둘은 다른 걸 알고 있다",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
